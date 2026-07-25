@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+option csharp_namespace = "GRPC.Server";
+
+import "google/protobuf/timestamp.proto"; 
+
+package accounts;
+
+// The greeting service definition.
+service AccountsService {
+  // Sends a greeting
+  rpc Create (AccountsRequest) returns (AccountsResponse);
+}
+
+// The request message containing the user's name.
+message AccountsRequest {
+  string name = 1;
+  string email = 2;
+  google.protobuf.Timestamp date_birth = 3;
+}
+
+// The response message containing the greetings.
+message AccountsResponse {
+  string id = 1;
+}
